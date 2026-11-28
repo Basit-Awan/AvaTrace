@@ -4,6 +4,13 @@ AI-powered project funding forecasts and transparent fund distribution on Avalan
 
 AvaTrace helps estimate budgets for road, healthcare, and housing projects, review suggested allocations, and distribute funds to recipient wallets on Avalanche Fuji.
 
+## Live deployment
+
+- Frontend: [AvaTrace on Vercel](https://ava-trace.vercel.app)
+- Guided project app: [Launch AvaTrace](https://ava-trace.vercel.app/app)
+
+The Vercel deployment hosts the frontend. The frontend currently sends API requests to `http://localhost:5000`, so predictions and distributions require the Flask backend to be running locally. Production API use requires hosting the backend separately and configuring the frontend to use its HTTPS URL.
+
 ## Getting started
 
 Install the frontend dependencies and start the development server:
