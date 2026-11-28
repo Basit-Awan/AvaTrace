@@ -7,11 +7,11 @@ function SplashScreen() {
   return (
     <div className="splash-container">
       <div className="splash-content">
-        <h1 className="splash-title">AvaLedger - AI & Blockchain Funds Distribution</h1>
+        <h1 className="splash-title">AvaTrace</h1>
         <div className="loading-bar">
           <div className="loading-progress"></div>
         </div>
-        <p className="splash-subtitle">Optimizing Project Funding through Advanced Technologies</p>
+        <p className="splash-subtitle">AI-powered project funding, transparently distributed on-chain.</p>
       </div>
     </div>
   );
@@ -248,9 +248,9 @@ function Dashboard() {
     <div className="dashboard-container">
       <nav className="dashboard-nav">
         <div className="nav-brand">
-          <a className="brand-lockup" href="/" aria-label="AvaLedger home">
+          <a className="brand-lockup" href="/" aria-label="AvaTrace home">
             <span className="brand-symbol" aria-hidden="true">A</span>
-            <span className="brand-name">ava<span>ledger</span></span>
+            <span className="brand-name">Ava<span>Trace</span></span>
           </a>
           <p>AI-powered public finance</p>
         </div>
@@ -640,7 +640,7 @@ function Dashboard() {
         )}
       </div>
       <footer className="dashboard-footer">
-        <span>AVA<i>LEDGER</i></span>
+        <span>AVA<i>TRACE</i></span>
         <span>Transparent public funding, built on Avalanche Fuji.</span>
       </footer>
     </div>

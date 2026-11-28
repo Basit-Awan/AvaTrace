@@ -42,10 +42,6 @@
   line-height: 1.05;
 }
 
-.splash-title::first-letter {
-  color: var(--accent-bright);
-}
-
 .loading-bar {
   width: min(230px, 70%);
   height: 2px;
