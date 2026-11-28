@@ -7,7 +7,7 @@ function SplashScreen() {
   return (
     <div className="splash-container">
       <div className="splash-content">
-        <h1 className="splash-title">AI & Blockchain Based Funds Distribution System</h1>
+        <h1 className="splash-title">AvaLedger - AI & Blockchain Funds Distribution</h1>
         <div className="loading-bar">
           <div className="loading-progress"></div>
         </div>
@@ -245,7 +245,7 @@ function Dashboard() {
     <div className="dashboard-container">
       <nav className="dashboard-nav">
         <div className="nav-brand">
-          <h1>Funds Distribution System</h1>
+          <h1>AvaLedger</h1>
           <p>Powered by AI & Blockchain</p>
         </div>
         <div className="nav-links">
