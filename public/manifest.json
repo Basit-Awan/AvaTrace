@@ -3,14 +3,14 @@
   "name": "AvaTrace | AI-powered project funding",
   "icons": [
     {
-      "src": "avatrace-mark.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "avatrace-icon-light.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#0c0c0e",
-  "background_color": "#0c0c0e"
+  "theme_color": "#1A0A0F",
+  "background_color": "#1A0A0F"
 }

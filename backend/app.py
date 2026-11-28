@@ -6,12 +6,15 @@ import joblib
 import pandas as pd
 import os
 import json
+from pathlib import Path
 
 app = Flask(__name__)
 CORS(app)
 
+BASE_DIR = Path(__file__).resolve().parent
+
 # Load environment variables
-load_dotenv()
+load_dotenv(BASE_DIR / '.env')
 WEB3_PROVIDER_URL = os.getenv("WEB3_PROVIDER_URL", "https://api.avax-test.network/ext/bc/C/rpc").strip()
 PRIVATE_KEY = os.getenv("PRIVATE_KEY", "").strip()
 CONTRACT_ADDRESS = os.getenv("CONTRACT_ADDRESS", "").strip()
@@ -22,7 +25,7 @@ if not w3.is_connected():
     raise Exception("Failed to connect to Avalanche Fuji Testnet")
 
 # Load contract ABI
-with open("FundDistribution.json", "r") as f:
+with (BASE_DIR / "FundDistribution.json").open("r") as f:
     contract_abi = json.load(f)
 
 contract = w3.eth.contract(address=w3.to_checksum_address(CONTRACT_ADDRESS), abi=contract_abi)
@@ -39,8 +42,8 @@ CATEGORY_RATIOS = {
     'house': {'materials': 0.5, 'labor': 0.3, 'design': 0.15, 'utilities': 0.05}
 }
 
-model = joblib.load('model.joblib')
-preprocessor = joblib.load('preprocessor.joblib')
+model = joblib.load(BASE_DIR / 'model.joblib')
+preprocessor = joblib.load(BASE_DIR / 'preprocessor.joblib')
 
 @app.route('/', methods=['GET'])
 @app.route('/health', methods=['GET'])
@@ -220,4 +223,4 @@ def adjust_breakdown(breakdown, total):
     return adjusted
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000)
+    app.run(host='127.0.0.1', port=5000)

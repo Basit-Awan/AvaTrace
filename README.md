@@ -15,6 +15,18 @@ npm start
 
 The frontend runs at [http://localhost:3000](http://localhost:3000) and expects the backend API at `http://localhost:5000`.
 
+## Start the backend
+
+From the repository root, copy `backend/.env.example` to `backend/.env` and set the Fuji RPC URL, testnet private key, and deployed contract address. Keep `backend/.env` private.
+
+Start the Flask API from the repository root:
+
+```sh
+python backend/app.py
+```
+
+The backend requires Flask, Flask-Cors, Web3.py, python-dotenv, joblib, pandas, and scikit-learn in the selected Python environment. Check `http://localhost:5000/health` to confirm it connected to Fuji.
+
 ## Available scripts
 
 - `npm start` starts the development server.
