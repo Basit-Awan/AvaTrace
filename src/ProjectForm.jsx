@@ -39,7 +39,7 @@ function Dashboard() {
   const [transactionResult, setTransactionResult] = useState(null);
   const [transactionHistory, setTransactionHistory] = useState([]); // New state for transaction history
 
-  const COLORS = ['#2A4365', '#38B2AC', '#4299E1', '#48BB78', '#9F7AEA'];
+  const COLORS = ['#e5233d', '#f29aa4', '#a92337', '#d2ae86', '#ece7e3'];
 
   const getCategoryLabel = (categoryKey, projectType) => {
     const labels = {
@@ -187,7 +187,7 @@ function Dashboard() {
 
     return (
       <div className="chart-container">
-        <ResponsiveContainer width="100%" height={400}>
+        <ResponsiveContainer width="100%" height={320}>
           <PieChart>
             <Pie
               data={chartData}
@@ -203,8 +203,8 @@ function Dashboard() {
                 <Cell 
                   key={`cell-${index}`} 
                   fill={COLORS[index % COLORS.length]}
-                  stroke="#ffffff"
-                  strokeWidth={2}
+                  stroke="#171719"
+                  strokeWidth={3}
                 />
               ))}
             </Pie>
@@ -217,11 +217,14 @@ function Dashboard() {
                 'Amount'
               ]}
               contentStyle={{
-                background: '#ffffff',
-                borderRadius: '8px',
-                boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-                border: 'none'
+                background: '#1b1b1e',
+                borderRadius: '6px',
+                boxShadow: '0 8px 24px rgba(0,0,0,0.35)',
+                border: '1px solid #38383c',
+                color: '#f5f4f2'
               }}
+              itemStyle={{ color: '#f5f4f2', fontSize: '12px' }}
+              labelStyle={{ color: '#9b999b', fontSize: '10px' }}
             />
           </PieChart>
         </ResponsiveContainer>
@@ -245,31 +248,80 @@ function Dashboard() {
     <div className="dashboard-container">
       <nav className="dashboard-nav">
         <div className="nav-brand">
-          <h1>AvaLedger</h1>
-          <p>Powered by AI & Blockchain</p>
+          <a className="brand-lockup" href="/" aria-label="AvaLedger home">
+            <span className="brand-symbol" aria-hidden="true">A</span>
+            <span className="brand-name">ava<span>ledger</span></span>
+          </a>
+          <p>AI-powered public finance</p>
         </div>
-        <div className="nav-links">
+        <div className="nav-links" role="group" aria-label="Project type">
           {['road', 'hospital', 'house'].map((tab) => (
             <button
               key={tab}
+              type="button"
+              aria-pressed={activeTab === tab}
               className={activeTab === tab ? 'active' : ''}
               onClick={() => setActiveTab(tab)}
             >
-              {tab.charAt(0).toUpperCase() + tab.slice(1)} Projects
+              {tab === 'road' ? 'Roads' : tab === 'hospital' ? 'Healthcare' : 'Housing'}
             </button>
           ))}
+        </div>
+        <div className="network-chip">
+          <span className="network-indicator" />
+          <span>Avalanche Fuji</span>
+          <span className="network-divider" />
+          <span>Testnet</span>
         </div>
       </nav>
 
       <div className="dashboard-content">
+        <header className="dashboard-intro">
+          <div className="intro-copy">
+            <p className="eyebrow"><span className="eyebrow-mark" /> FUNDING WORKSPACE <span className="eyebrow-separator">/</span> PROJECT ANALYSIS</p>
+            <h1>Make every dollar<br className="desktop-break" /> <span>go further.</span></h1>
+            <p className="intro-description">
+              Forecast project costs, shape a transparent allocation, and move funds on-chain.
+            </p>
+          </div>
+          <div className="intro-index" aria-hidden="true">
+            <span>AVA</span>
+            <strong>01</strong>
+            <span>LEDGER</span>
+          </div>
+        </header>
+
+        <div className="overview-strip" aria-label="Platform workflow">
+          <div className="overview-item">
+            <span className="overview-number">01</span>
+            <span><strong>Estimate</strong><small>AI-powered forecasts</small></span>
+          </div>
+          <div className="overview-item">
+            <span className="overview-number">02</span>
+            <span><strong>Allocate</strong><small>Clear cost breakdowns</small></span>
+          </div>
+          <div className="overview-item">
+            <span className="overview-number">03</span>
+            <span><strong>Distribute</strong><small>Verified on Avalanche</small></span>
+          </div>
+        </div>
+
         <div className="input-section">
-          <h2>{activeTab.charAt(0).toUpperCase() + activeTab.slice(1)} Project Parameters</h2>
+          <div className="section-heading">
+            <div>
+              <p className="section-kicker">PROJECT INPUT</p>
+              <h2>{activeTab === 'road' ? 'Road' : activeTab === 'hospital' ? 'Healthcare' : 'Housing'} project</h2>
+            </div>
+            <span className="step-pill">STEP 01 <span>/ 02</span></span>
+          </div>
+          <p className="section-description">Set the project details to generate an estimated budget and funding plan.</p>
           
           <form onSubmit={handleSubmit}>
             <div className="form-group">
-              <label>Project Duration (Months)</label>
+              <label htmlFor="project-duration">Project duration <span>(months)</span></label>
               <div className="input-hint">Estimated completion timeline</div>
               <input
+                id="project-duration"
                 type="number"
                 min="1"
                 value={formData.duration}
@@ -280,9 +332,10 @@ function Dashboard() {
             {activeTab === 'road' && (
               <>
                 <div className="form-group">
-                  <label>Road Length (KM)</label>
+                  <label htmlFor="road-length">Road length <span>(km)</span></label>
                   <div className="input-hint">Total length of infrastructure</div>
                   <input 
+                    id="road-length"
                     type="number" 
                     step="0.1"
                     min="0.1"
@@ -291,9 +344,10 @@ function Dashboard() {
                   />
                 </div>
                 <div className="form-group">
-                  <label>Average Daily Traffic</label>
+                  <label htmlFor="road-traffic">Average daily traffic</label>
                   <div className="input-hint">Estimated vehicles per day</div>
                   <input 
+                    id="road-traffic"
                     type="number"
                     min="100"
                     value={formData.avg_traffic}
@@ -301,8 +355,9 @@ function Dashboard() {
                   />
                 </div>
                 <div className="form-group">
-                  <label>Number of Lanes</label>
+                  <label htmlFor="road-lanes">Number of lanes</label>
                   <select
+                    id="road-lanes"
                     value={formData.lanes}
                     onChange={e => setFormData({...formData, lanes: e.target.value})}
                   >
@@ -317,9 +372,10 @@ function Dashboard() {
             {activeTab === 'hospital' && (
               <>
                 <div className="form-group">
-                  <label>Number of Beds</label>
+                  <label htmlFor="hospital-beds">Number of beds</label>
                   <div className="input-hint">Total patient beds capacity</div>
                   <input 
+                    id="hospital-beds"
                     type="number"
                     min="50"
                     value={formData.beds}
@@ -327,9 +383,10 @@ function Dashboard() {
                   />
                 </div>
                 <div className="form-group">
-                  <label>Specialized Medical Units</label>
+                  <label htmlFor="hospital-units">Specialized medical units</label>
                   <div className="input-hint">Critical care units (ICU, NICU, etc.)</div>
                   <input 
+                    id="hospital-units"
                     type="number"
                     min="1"
                     value={formData.special_units}
@@ -337,9 +394,10 @@ function Dashboard() {
                   />
                 </div>
                 <div className="form-group">
-                  <label>Hospital Floors</label>
+                  <label htmlFor="hospital-floors">Hospital floors</label>
                   <div className="input-hint">Total number of stories in the facility</div>
                   <select
+                    id="hospital-floors"
                     value={formData.floors}
                     onChange={e => setFormData({...formData, floors: e.target.value})}
                   >
@@ -355,9 +413,10 @@ function Dashboard() {
             {activeTab === 'house' && (
               <>
                 <div className="form-group">
-                  <label>Living Area (sqm)</label>
+                  <label htmlFor="house-area">Living area <span>(sqm)</span></label>
                   <div className="input-hint">Total constructed area</div>
                   <input 
+                    id="house-area"
                     type="number"
                     min="50"
                     step="5"
@@ -366,9 +425,10 @@ function Dashboard() {
                   />
                 </div>
                 <div className="form-group">
-                  <label>Number of Floors</label>
+                  <label htmlFor="house-floors">Number of floors</label>
                   <div className="input-hint">Storeys in the residence</div>
                   <select
+                    id="house-floors"
                     value={formData.house_floors}
                     onChange={e => setFormData({...formData, house_floors: e.target.value})}
                   >
@@ -378,9 +438,10 @@ function Dashboard() {
                   </select>
                 </div>
                 <div className="form-group">
-                  <label>Total Rooms</label>
+                  <label htmlFor="house-rooms">Total rooms</label>
                   <div className="input-hint">Including bedrooms, bathrooms, etc.</div>
                   <input 
+                    id="house-rooms"
                     type="number"
                     min="3"
                     value={formData.rooms}
@@ -391,19 +452,30 @@ function Dashboard() {
             )}
 
             <button type="submit" className="submit-btn" disabled={isLoading}>
-              {isLoading ? 'Analyzing...' : 'Analyze Project'}
+              <span>{isLoading ? 'Analyzing project...' : 'Generate funding forecast'}</span>
+              <span className="button-arrow" aria-hidden="true">↗</span>
             </button>
           </form>
 
           {prediction && (
             <div className="wallet-section">
-              <h3>Wallet Addresses for Fund Distribution</h3>
+              <div className="section-heading wallet-heading">
+                <div>
+                  <p className="section-kicker">ON-CHAIN RECIPIENTS</p>
+                  <h3>Where should funds go?</h3>
+                </div>
+                <span className="step-pill">STEP 02 <span>/ 02</span></span>
+              </div>
+              <p className="section-description">Add an Avalanche C-Chain wallet for each allocation category.</p>
               {Object.keys(prediction.breakdown).map((category) => (
                 <div key={category} className="form-group">
-                  <label>{getCategoryLabel(category, activeTab)} Wallet</label>
+                  <label htmlFor={`wallet-${category}`}>{getCategoryLabel(category, activeTab)} wallet</label>
                   <div className="input-hint">Avalanche Fuji C-Chain address for {getCategoryDescription(category, activeTab)}</div>
                   <input
+                    id={`wallet-${category}`}
                     type="text"
+                    autoComplete="off"
+                    spellCheck="false"
                     placeholder="0x..."
                     value={wallets[category] || ''}
                     onChange={(e) => handleWalletChange(category, e.target.value)}
@@ -415,7 +487,8 @@ function Dashboard() {
                 onClick={handleDistributeFunds}
                 disabled={isLoading || Object.keys(wallets).length !== Object.keys(prediction.breakdown).length}
               >
-                {isLoading ? 'Distributing...' : 'Initiate Fund Distribution'}
+                <span>{isLoading ? 'Distributing funds...' : 'Review & distribute funds'}</span>
+                <span className="button-arrow" aria-hidden="true">↗</span>
               </button>
             </div>
           )}
@@ -431,15 +504,17 @@ function Dashboard() {
 
           {transactionResult && (
             <div className="success-card">
-              <div className="success-icon">✅</div>
+              <div className="success-icon" aria-hidden="true">✓</div>
               <div className="success-message">
-                Funds distributed successfully!<br />
-                Transaction Hash: <a 
+                <strong>Distribution confirmed</strong>
+                <span>Transaction hash</span>
+                <a
                   href={`https://testnet.snowtrace.io/tx/${transactionResult.tx_hash.startsWith('0x') ? transactionResult.tx_hash : `0x${transactionResult.tx_hash}`}`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   {transactionResult.tx_hash.slice(0, 10)}...
+                  <span aria-hidden="true"> ↗</span>
                 </a>
               </div>
             </div>
@@ -448,7 +523,11 @@ function Dashboard() {
           {prediction && (
             <div className="results-card">
               <div className="allocation-header">
-                <h3>AI-Optimized Fund Distribution</h3>
+                <div>
+                  <p className="section-kicker">YOUR ALLOCATION</p>
+                  <h2>Funding overview</h2>
+                </div>
+                <span className="forecast-badge"><span /> AI FORECAST</span>
               </div>
 
               <div className="total-budget">
@@ -456,7 +535,7 @@ function Dashboard() {
                   minimumFractionDigits: 2,
                   maximumFractionDigits: 2 
                 })}
-                <span>Total Predicted Budget</span>
+                <span>ESTIMATED TOTAL BUDGET</span>
               </div>
                 
               {renderChart()}
@@ -465,7 +544,8 @@ function Dashboard() {
                 className={`toggle-breakdown-btn ${showBreakdown ? 'active' : ''}`}
                 onClick={() => setShowBreakdown(!showBreakdown)}
               >
-                {showBreakdown ? 'Hide Detailed Breakdown' : 'Show Detailed Breakdown'}
+                {showBreakdown ? 'Hide breakdown' : 'View full breakdown'}
+                <span className="breakdown-chevron" aria-hidden="true">⌄</span>
               </button>
 
               {showBreakdown && (
@@ -499,16 +579,41 @@ function Dashboard() {
             </div>
           )}
 
-          {transactionHistory.length > 0 && (
-            <div className="transaction-table">
-              <h3>Transaction History</h3>
+          {!prediction && !error && !transactionResult && (
+            <div className="results-empty">
+              <div className="empty-visual" aria-hidden="true">
+                <span className="empty-ring empty-ring-outer" />
+                <span className="empty-ring empty-ring-inner" />
+                <span className="empty-core">A</span>
+                <span className="empty-orbit empty-orbit-one" />
+                <span className="empty-orbit empty-orbit-two" />
+              </div>
+              <p className="section-kicker">READY WHEN YOU ARE</p>
+              <h2>Your forecast<br />starts here.</h2>
+              <p>Choose a project type and enter its details. Your budget estimate and allocation plan will appear here.</p>
+              <div className="empty-footnote"><span /> Private by design <i /> Recorded on Avalanche Fuji</div>
+            </div>
+          )}
+
+        </div>
+
+        {transactionHistory.length > 0 && (
+          <div className="transaction-table">
+            <div className="section-heading transaction-heading">
+              <div>
+                <p className="section-kicker">ON-CHAIN ACTIVITY</p>
+                <h2>Transaction history</h2>
+              </div>
+              <span className="history-count">{transactionHistory.length.toString().padStart(2, '0')} RECORDS</span>
+            </div>
+            <div className="table-scroll">
               <table>
                 <thead>
                   <tr>
-                    <th>Wallet Name</th>
-                    <th>Wallet Address</th>
-                    <th>Transaction Hash</th>
-                    <th>Status</th>
+                    <th>ALLOCATION</th>
+                    <th>RECIPIENT</th>
+                    <th>TRANSACTION</th>
+                    <th>STATUS</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -531,9 +636,13 @@ function Dashboard() {
                 </tbody>
               </table>
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
+      <footer className="dashboard-footer">
+        <span>AVA<i>LEDGER</i></span>
+        <span>Transparent public funding, built on Avalanche Fuji.</span>
+      </footer>
     </div>
   );
 }
