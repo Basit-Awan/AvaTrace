@@ -2,9 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 import SiteHeader from './SiteHeader';
+import API_BASE from './apiBase';
 import { readTransactions, writeTransactions } from './transactionStore';
 
-const API_BASE = 'http://localhost:5000';
 const EXPLORER_BASE = 'https://testnet.snowtrace.io';
 const PROJECTS = [
   { id: 'road', title: 'Road', description: 'Build or improve a public road.', mark: 'R' },

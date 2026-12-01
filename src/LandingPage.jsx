@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SiteHeader from './SiteHeader';
+import API_BASE from './apiBase';
 
 const steps = [
   {
@@ -182,7 +183,7 @@ function LandingPage() {
   useEffect(() => {
     if (hasConfiguredContractAddress) return undefined;
     let active = true;
-    fetch('http://localhost:5000/health')
+    fetch(`${API_BASE}/health`)
       .then(async (response) => {
         if (!response.ok) throw new Error(`Backend health request failed (${response.status}).`);
         const health = await response.json();
